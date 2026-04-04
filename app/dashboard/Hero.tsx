@@ -13,7 +13,6 @@ import {
   Legend,
 } from "recharts";
 
-// Reusable Summary Card
 function SummaryCard({ title, value, note, noteColor }: { title: string; value: string; note: string; noteColor: string }) {
   return (
     <div className="bg-gray-800 rounded-lg p-4">
@@ -24,7 +23,6 @@ function SummaryCard({ title, value, note, noteColor }: { title: string; value: 
   );
 }
 
-// Balance Trend Chart
 function BalanceTrendChart({ data }: { data: any[] }) {
   return (
     <div className="md:col-span-2 bg-gray-800 rounded-lg p-6">
@@ -52,7 +50,6 @@ function BalanceTrendChart({ data }: { data: any[] }) {
   );
 }
 
-// Category Pie Chart
 function CategoryPieChart({ data, colors }: { data: any[]; colors: string[] }) {
   return (
     <div className="bg-gray-800 rounded-lg p-6">
@@ -75,7 +72,6 @@ function CategoryPieChart({ data, colors }: { data: any[]; colors: string[] }) {
   );
 }
 
-// Transactions Table
 function TransactionsTable({ transactions }: { transactions: any[] }) {
   return (
     <div className="bg-gray-800 rounded-lg p-6 mt-10">
@@ -126,7 +122,6 @@ export default function Hero() {
     { desc: "UR Uber Rides (Expense)", category: "🚗 Transport", date: "Dec 10, 2024", amount: "-$67.20" },
   ];
 
-  // Compute monthly totals for Balance Trend
   const trendData = [
     { month: "Nov", income: 0, expenses: 0 },
     { month: "Dec", income: 340, expenses: 417.2 },
@@ -151,7 +146,6 @@ export default function Hero() {
       <h1 className="text-2xl font-semibold mb-2">Good morning ✨</h1>
       <p className="text-gray-400 mb-8">Here’s your financial overview for Saturday, April 4.</p>
 
-      {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
         <SummaryCard title="Total Balance" value="$18,878.01" note="Net +$18,878.01" noteColor="text-green-400" />
         <SummaryCard title="Monthly Income" value="$340.00" note="1 transaction" noteColor="text-green-400" />
@@ -159,13 +153,11 @@ export default function Hero() {
         <SummaryCard title="Net Savings" value="-$77.20" note="Negative savings" noteColor="text-red-400" />
       </div>
 
-      {/* Charts */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
         <BalanceTrendChart data={trendData} />
         <CategoryPieChart data={categoryData} colors={COLORS} />
       </div>
 
-      {/* Transactions */}
       <TransactionsTable transactions={transactions} />
     </div>
   );
