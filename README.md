@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Finance Dashboard UI
+Overview
+This is a small finance dashboard I built to show how I approach frontend development. The goal was to keep the design clean, interactive, and easy to understand. It is not connected to any backend, all data is mock/static, but the UI demonstrates how I structure components, handle state, and present information clearly.
+The project only has two files:
+- app/dashboard/Hero.tsx → main dashboard with summary cards, charts, and transactions
+- app/dashboard/Sidebar.tsx → sidebar navigation and role switcher
 
-## Getting Started
+Features
+Dashboard Overview
+- Summary cards: Total Balance, Monthly Income, Monthly Expenses, Net Savings
+- Line chart: Income vs Expenses trend
+- Pie chart: Spending by Category
+Transactions Section
+- Transaction list with date, category, amount, and type (income/expense)
+- Edit and Delete buttons that update state
+- All totals and charts are computed dynamically from the same data
+Role-Based UI
+- Viewer role: can only view data
+- Admin role: can edit and delete transactions
+- Role switching simulated with a dropdown in the sidebar
+Insights
+- Shows highest spending category
+- Monthly comparison of income vs expenses
+- Net savings observation (positive or negative)
+State Management
+- Used React useState for transactions and role
+- All summary cards, charts, and categories are derived from the same state
 
-First, run the development server:
+Tech Stack
+- React (Next.js structure)
+- Tailwind CSS for styling
+- Recharts for charts
+- React Hooks for state management
 
-```bash
+Setup
+- Clone the repo:
+git clone <your-repo-url>
+cd finance-dashboard
+- Install dependencies:
+npm install
+- Run dev server:
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Open http://localhost:3000/dashboard to view the app.
